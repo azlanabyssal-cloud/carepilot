@@ -46,7 +46,7 @@ Tests: `pytest` (about 380 tests). The OCR and speech tests need `tesseract-ocr`
 
 - **Not deployed.** The Docker image builds and runs locally. Steps for a free host are in `DEPLOY.md`.
 - **Guidelines are a starter set** written for this repo, not taken from ICMR or WHO documents. Two of the three facilities come from government listings; the third is a placeholder.
-- **Evaluation is small.** `data/evaluation/` has 11 cases. Without an API key only the 4 red-flag cases can be scored, and all 4 are caught.
+- **Evaluation is small.** `data/evaluation/test_cases.json` has 11 cases, 5 of them emergencies. Without an API key only 4 can be scored (the emergencies that contain a red-flag phrase), and all 4 are caught. The fifth emergency is reworded with no red-flag phrase and needs a model to score. Run it with `python -m app.evaluation`.
 - **Bhashini** is tested against a fake backend only, not with live credentials.
 - **The image classifier** (PyTorch) is written and tested on synthetic images, but not trained on real data and not used by `/assess`.
 - **Second track:** `/case-intake*`, the physician console and the ABDM endpoints were started for Smart India Hackathon problem SIH26047. They sit outside the triage pipeline above.
