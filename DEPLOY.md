@@ -16,9 +16,9 @@ against this repo's real Dockerfile, `app/main.py`, and its own
    initiative. So this file gives you the real, checked steps to run
    yourself, rather than attempting to route around either of those.
 
-## Option A: Hugging Face Spaces (already documented in `README.md`)
+## Option A: Hugging Face Spaces (full steps in `docs/DEPLOYMENT_NOTES.md`)
 
-The README's own "Deployment" section already has a full, real walkthrough
+`docs/DEPLOYMENT_NOTES.md` has a full, real walkthrough
 for this — free, no billing setup, and it takes this repo's Dockerfile
 directly. It also names the one real gotcha (HF routes traffic to port 7860
 by default; this Dockerfile uses 8000) and the one-line fix for it. Start
@@ -34,7 +34,7 @@ Dockerfile's own `EXPOSE`/`CMD` port directly — no mismatch to reconcile.
 3. Pick this repository. Render detects the root `Dockerfile` automatically — leave "Environment" as **Docker**.
 4. Instance type: **Free** works for a demo (it sleeps after 15 minutes idle, ~30-60s cold-start on the next request afterward — a real limitation, not hidden here).
 5. Add environment variables from the table below, then **Create Web Service**.
-6. First build takes several minutes — this image is genuinely large (see the README's own measured 1.82 GB breakdown). That's real, not a sign something's wrong.
+6. First build takes several minutes — this image is genuinely large (see the measured 1.82 GB breakdown). That's real, not a sign something's wrong.
 7. You get a real `https://<your-service-name>.onrender.com` URL once it's live.
 
 ## Environment variables (checked directly against the code)
